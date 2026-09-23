@@ -2,6 +2,8 @@ plugins {
     java
     kotlin("jvm") version "2.4.0"
     kotlin("plugin.serialization") version "2.4.0"
+    // Only needed for panels drawn with Compose (see ExampleComposeFisher).
+    kotlin("plugin.compose") version "2.4.0"
 }
 
 group = "com.example"
@@ -9,6 +11,8 @@ version = "1.0.0"
 
 repositories {
     mavenCentral()
+    // Compose's androidx runtime libraries are published here.
+    google()
     // The script API is published as GitHub release assets, not to Maven Central.
     exclusiveContent {
         forRepository {
@@ -32,6 +36,8 @@ dependencies {
     val projectxApi = providers.gradleProperty("projectxApiVersion").get()
     compileOnly("com.projectx:projectx-engine-api:$projectxApi")
     compileOnly("com.projectx:projectx-core:$projectxApi")
+    // The engine ships Compose, so like the API it is compileOnly. Keep the version in step with the API's release notes.
+    compileOnly("org.jetbrains.compose.desktop:desktop:1.12.1")
 
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")

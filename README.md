@@ -42,6 +42,12 @@ randomised delays, a setting the user can change and a small overlay window. The
 are line-for-line equivalents, so you can see how each part is written in the
 other language.
 
+`src/main/kotlin/com/example/script/ExampleComposeFisher.kt` draws its panel with
+Compose, the way the overlay itself is drawn. It shows the one rule that matters for
+panels: the panel only displays state, and anything read from the game comes from
+`loop()` or `live { }`. If you draw no Compose panels, you can remove the
+`plugin.compose` line, `google()` and the Compose dependency from the build.
+
 Delete whichever language you do not want, rename the package and class, and you
 have your own script. Both can also coexist in one jar.
 

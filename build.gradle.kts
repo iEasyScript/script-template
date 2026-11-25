@@ -58,9 +58,9 @@ tasks.test {
     useJUnitPlatform()
 }
 
-// The engine loads script jars from here on startup.
+// Your own builds go in scripts/dev, apart from the store's installs; the engine lists them under Scripts > Local.
 tasks.register<Copy>("installScripts") {
     dependsOn("jar")
     from(layout.buildDirectory.dir("libs")) { include("*.jar") }
-    into(providers.systemProperty("user.home").map { "$it/.projectx/scripts" })
+    into(providers.systemProperty("user.home").map { "$it/.projectx/scripts/dev" })
 }

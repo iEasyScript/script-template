@@ -24,7 +24,7 @@ Build and install:
 ./gradlew installScripts
 ```
 
-That copies the jar to `~/.projectx/scripts/`, where the engine loads it.
+That copies the jar to `~/.projectx/scripts/dev/`, where the engine loads it. Your own scripts show in the overlay under **Scripts > Local**, kept apart from everything the store installs. Press refresh there after installing a new build.
 
 If the editor still shows `Cannot resolve symbol` on `com.projectx` imports on a
 current IDE, the Gradle sync has not finished or failed: open the Gradle tool

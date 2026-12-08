@@ -1,3 +1,7 @@
+import java.io.IOException
+import java.net.HttpURLConnection
+import java.net.URI
+
 plugins {
     java
     kotlin("jvm") version "2.4.0"
@@ -38,9 +42,32 @@ kotlin {
     jvmToolchain(25)
 }
 
+// "latest" (the default) builds against the newest script API release; set a number such as 1.57.0 in
+// gradle.properties to pin one. The last version found is remembered, so an offline build still works.
+val projectxApi: String = run {
+    val wanted = providers.gradleProperty("projectxApiVersion").getOrElse("latest")
+    if (wanted != "latest") return@run wanted
+    val remembered = layout.projectDirectory.file(".gradle/projectx-api-version").asFile
+    val latest = if (gradle.startParameter.isOffline) null else newestScriptApi()
+    latest?.also { remembered.parentFile.mkdirs(); remembered.writeText(it) }
+        ?: remembered.takeIf { it.isFile }?.readText()?.trim()
+        ?: error("Could not reach GitHub to find the newest script API. Set projectxApiVersion to a version in gradle.properties.")
+}
+logger.lifecycle("Building against Project X script API $projectxApi")
+
+fun newestScriptApi(): String? = try {
+    val connection = URI("https://github.com/iEasyScript/script-api/releases/latest").toURL().openConnection() as HttpURLConnection
+    connection.instanceFollowRedirects = false
+    connection.requestMethod = "HEAD"
+    connection.connectTimeout = 5_000
+    connection.readTimeout = 5_000
+    connection.getHeaderField("Location")?.substringAfterLast("/tag/v", "")?.takeIf { it.isNotEmpty() }
+} catch (e: IOException) {
+    null
+}
+
 dependencies {
     // compileOnly: the engine already has these classes loaded, so they must not be bundled.
-    val projectxApi = providers.gradleProperty("projectxApiVersion").get()
     compileOnly("com.projectx:projectx-engine-api:$projectxApi")
     compileOnly("com.projectx:projectx-core:$projectxApi")
     // The engine ships Compose, so like the API it is compileOnly. Keep the version in step with the API's release notes.

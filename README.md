@@ -15,8 +15,9 @@ the JetBrains Toolbox or Help → Check for Updates.
 
 The build downloads the script API itself, so there are no jars to
 fetch by hand, and a JDK 25 is downloaded for the build if you do not have one.
-The API version lives in `gradle.properties`; bump it when the engine updates and
-reload the Gradle project.
+It builds against the newest script API release by default
+(`projectxApiVersion=latest` in `gradle.properties`), so reloading the Gradle project
+after an engine update is all it takes. Put a version number there instead to pin one.
 
 Build and install:
 

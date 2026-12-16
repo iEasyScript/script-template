@@ -33,6 +33,8 @@ window and press Reload.
 
 ## What's here
 
+Start with the woodcutters, then the bank crafter and the navigator, then the combat template.
+
 Two complete, working scripts that do the same job in different languages:
 
 - `src/main/kotlin/com/example/script/ExampleWoodcutter.kt`
@@ -52,6 +54,41 @@ Compose types, so Java scripts need them to compile too.
 
 Delete whichever language you do not want, rename the package and class, and you
 have your own script. Both can also coexist in one jar.
+
+## Interfaces, vars and ids: the bank crafter
+
+`src/main/kotlin/com/example/script/crafter/` (and `src/main/java/com/example/script/crafter/ExampleJavaBankCrafter.java`)
+uses a tool on a material, makes the product through Make-X and banks for more. As shipped it cuts Logs into
+Arrow shafts with a Knife; change Tool, Material and Product in its settings for anything else made that way.
+
+It shows how to work with any interface, including ones the API has no helper for:
+
+| File | What it shows |
+|---|---|
+| `GameIds.kt` | Looking interfaces, components and vars up by their Jagex names (gamevals) with `Gameval.requireId` and `Gameval.requireComponentHash`, never by hardcoded numbers. A name survives the game updates that renumber them, and a misspelt one fails loudly the first time it is used. The overlay's debugger shows the name of anything you point at. |
+| `MakeXScreen.kt` | Reading an interface: whether it is open (`interfaces.isOpen`), what it shows (a player var through `varps.getVar`, a client var through `varcs.getVar`, a component's `text`), turning an obj id into a name with `Cache.obj`, and pressing a button with an `IFSlot`. |
+| `BankScreen.kt` | The same for one bank switch: a var that says how it is set, the component that flips it. |
+| `ExampleBankCrafter.kt` | The script. Stages are registered in a list and the loop runs the first that applies. Every click waits for the var or interface that proves it worked: the Make-X choice is checked against the selected-recipe var, not assumed from the click. It reads the game in `loop()` and only draws in `render()`, and catches Seren spirits. |
+
+`ExampleJavaBankCrafter.java` does the same in Java: `Gameval.INSTANCE.requireId(...)`, `getVarps()`,
+`getVarcs()`, `getInterfaces()` and a `Wait.sequence` for each step.
+
+## Getting around: the navigator
+
+`src/main/kotlin/com/example/script/navigation/` (and `src/main/java/com/example/script/navigation/`) walks to
+the place picked in its settings with the web walker, the route planner every script shares. It shows:
+
+- the three kinds of goal: a tile (`webWalk`), an area (`webWalkToArea`) and an object to use (`webWalkToObject`
+  then the object's option), each with its own "am I there" check, as entries in `Destination` or `Place`;
+- planning without walking (`findWebPath`, `findWebPathToArea`) and drawing the route, with the stairs, doors and
+  teleports it uses, from its `WebPath`;
+- choosing the nearest bank by comparing planned routes rather than straight-line distance (Kotlin);
+- what to do with every `WebWalkResult`: stop with a reason when the launcher's planner isn't running, when you
+  are in an instance or when the account has no way there, and retry with a growing pause otherwise;
+- `walkingDistanceTo` for how far a tile really is from where you stand (Kotlin);
+- the routing switches (`WebWalker.options.teleports`, `useItemTeleports`, `useMovementAbilities`) as settings.
+
+Turn on **Preview only** to see a route drawn without walking it.
 
 ## The combat template
 

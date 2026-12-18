@@ -1,11 +1,13 @@
 package com.example.script.combat
 
 import com.projectx.game.nxt.entity.npc.NPC
+import com.projectx.pathfinder.hasLineOfSight
 import com.projectx.script.Script
 import com.projectx.script.api.CombatStyle
 import com.projectx.script.api.PrayerThreat
 import com.projectx.script.api.ServerTick
 import com.projectx.script.api.isStunned
+import com.projectx.script.api.isTileBlocked
 import com.projectx.script.api.localPlayer
 import com.projectx.script.api.protectionPrayerFor
 import com.projectx.script.api.surgeToward
@@ -14,9 +16,11 @@ import com.projectx.util.gaussian
 import org.projectx.core.game.combat.Effect
 import java.util.function.BooleanSupplier
 import kotlin.math.abs
-import kotlin.math.hypot
+import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.roundToInt
+import kotlin.math.sin
 
 class Mechanic(
     val name: String,
@@ -76,11 +80,7 @@ fun exampleThreats(settings: BossFighterSettings, targeting: Targeting): List<Pr
 )
 
 private suspend fun Script.stepAwayFrom(npc: NPC, tiles: Int, gate: ActionBarGate): Boolean {
-    val dx = localPlayer.tileX - npc.centerX
-    val dy = localPlayer.tileY - npc.centerY
-    val length = hypot(dx, dy).takeIf { it > 0.0 } ?: 1.0
-    val x = localPlayer.tileX + (dx / length * tiles).roundToInt()
-    val y = localPlayer.tileY + (dy / length * tiles).roundToInt()
+    val (x, y) = openTileAwayFrom(npc, tiles) ?: return false
     if (!gate.pressedThisTick && surgeToward(x, y)) {
         gate.markPressed()
         return true
@@ -90,4 +90,19 @@ private suspend fun Script.stepAwayFrom(npc: NPC, tiles: Int, gate: ActionBarGat
     return true
 }
 
+// Straight away from the NPC first, then turned aside, then shorter. Open tiles in view win; null when every tile is blocked.
+private fun openTileAwayFrom(npc: NPC, tiles: Int): Pair<Int, Int>? {
+    val me = localPlayer
+    val away = atan2(me.tileY - npc.centerY, me.tileX - npc.centerX)
+    val open = (tiles downTo SHORTEST_STEP).flatMap { distance ->
+        TURNS.map { turn ->
+            val angle = away + Math.toRadians(turn)
+            me.tileX + (cos(angle) * distance).roundToInt() to me.tileY + (sin(angle) * distance).roundToInt()
+        }
+    }.filter { (x, y) -> isTileBlocked(x, y, me.plane) == false }
+    return open.firstOrNull { (x, y) -> hasLineOfSight(me.tileX, me.tileY, me.plane, 1, x, y, 1) } ?: open.firstOrNull()
+}
+
+private val TURNS = listOf(0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0)
+private const val SHORTEST_STEP = 2
 private const val FAST_POLL_MILLIS = 30

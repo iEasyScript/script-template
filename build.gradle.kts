@@ -19,19 +19,14 @@ repositories {
     mavenCentral { content { excludeGroup("com.projectx") } }
     // Compose's androidx runtime libraries are published here.
     google { content { excludeGroup("com.projectx") } }
-    // The script API is published as GitHub release assets, not to Maven Central. The ivy
-    // descriptor is what lets the IDE find the -sources jar next to the jar: with artifact-only
-    // metadata Gradle has nothing to read and never looks for sources. Releases published before
-    // the descriptors existed have none, so artifact() keeps those resolving exactly as before.
+    // The script API is published as GitHub release assets, not to Maven Central.
     ivy {
         name = "Project X script API"
         url = uri("https://github.com/iEasyScript/script-api/releases/download")
         patternLayout {
-            ivy("v[revision]/ivy-[module]-[revision].xml")
-            artifact("v[revision]/[artifact]-[revision](-[classifier]).[ext]")
+            artifact("v[revision]/[artifact]-[revision].[ext]")
         }
         metadataSources {
-            ivyDescriptor()
             artifact()
         }
         content { includeGroup("com.projectx") }

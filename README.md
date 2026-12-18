@@ -115,4 +115,7 @@ logs any prayer it needs that is missing.
 ## Next
 
 Read [WRITING-SCRIPTS.md](https://github.com/iEasyScript/script-api/blob/main/WRITING-SCRIPTS.md)
-in the script-api repository for the full guide.
+in the script-api repository for the full guide, and search the
+[API reference](https://ieasyscript.github.io/script-api/) for what each call does.
+[SHARING-SCRIPTS.md](https://github.com/iEasyScript/script-api/blob/main/SHARING-SCRIPTS.md)
+covers selling a script on the store or handing it out yourself.

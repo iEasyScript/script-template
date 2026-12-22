@@ -19,7 +19,7 @@ import com.projectx.script.api.runWarsRetreatTrip
 import com.projectx.script.api.webWalk
 import com.projectx.ui.compose.components.Readout
 import com.projectx.util.gaussian
-import world.gregs.voidps.type.Tile
+import world.projectx.type.Tile
 
 @ScriptDescription(
     name = "Example Boss Fighter",

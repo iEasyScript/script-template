@@ -9,7 +9,7 @@ import com.projectx.script.api.inventory
 import com.projectx.script.api.localPlayer
 import com.projectx.script.api.lootAllAreaLoot
 import com.projectx.util.gaussian
-import world.gregs.voidps.type.Tile
+import world.projectx.type.Tile
 
 class Loot {
     private var tile: Tile? = null

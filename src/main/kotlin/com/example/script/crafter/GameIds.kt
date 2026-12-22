@@ -1,7 +1,7 @@
 package com.example.script.crafter
 
 import com.projectx.game.interfaces.IFSlot
-import world.gregs.voidps.gameval.Gameval
+import world.projectx.gameval.Gameval
 
 /**
  * Looks game ids up by their Jagex names (gamevals) instead of hardcoding numbers.

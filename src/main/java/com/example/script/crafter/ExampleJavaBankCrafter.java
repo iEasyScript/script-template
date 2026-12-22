@@ -8,8 +8,8 @@ import com.projectx.script.ScriptDescription;
 import com.projectx.script.Step;
 import com.projectx.script.StringConfigItem;
 import com.projectx.script.Wait;
-import world.gregs.voidps.cache.Cache;
-import world.gregs.voidps.gameval.Gameval;
+import world.projectx.cache.Cache;
+import world.projectx.gameval.Gameval;
 
 import java.util.List;
 import java.util.function.BooleanSupplier;

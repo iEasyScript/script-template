@@ -16,7 +16,7 @@ import com.projectx.webwalker.WebPath
 import com.projectx.webwalker.WebWalkResult
 import com.projectx.webwalker.WebWalkStatus
 import com.projectx.webwalker.WebWalker
-import world.gregs.voidps.type.Tile
+import world.projectx.type.Tile
 
 @ScriptDescription(
     name = "Example Navigator",

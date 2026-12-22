@@ -3,7 +3,7 @@ package com.example.script.crafter
 import com.projectx.script.api.interfaces
 import com.projectx.script.api.varcs
 import com.projectx.script.api.varps
-import world.gregs.voidps.cache.Cache
+import world.projectx.cache.Cache
 
 /**
  * The Make-X window and the progress window that follows it, read straight from the game.

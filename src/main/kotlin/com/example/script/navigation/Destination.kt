@@ -13,7 +13,7 @@ import com.projectx.script.api.webWalkToArea
 import com.projectx.script.api.webWalkToObject
 import com.projectx.util.gaussian
 import com.projectx.webwalker.WebWalkResult
-import world.gregs.voidps.type.Tile
+import world.projectx.type.Tile
 import kotlin.math.abs
 import kotlin.math.max
 

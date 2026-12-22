@@ -5,7 +5,7 @@ import com.projectx.script.api.ServerTick
 import com.projectx.script.api.allNpcsWithinRange
 import com.projectx.script.api.localPlayer
 import com.projectx.util.gaussian
-import world.gregs.voidps.type.Tile
+import world.projectx.type.Tile
 
 class Target(val index: Int, val name: String, val maxHealth: Int, val packSize: Int, val lockedAtTick: Long)
 
